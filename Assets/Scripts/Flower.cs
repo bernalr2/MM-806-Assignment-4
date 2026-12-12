@@ -17,7 +17,7 @@ public class Flower : MonoBehaviour
     /// <summary>
     /// The trigger collider representing the nectar
     /// </summary>
-    [HideInInspector]
+    //[HideInInspector]
     public Collider nectarCollider;
 
     // The solid collider representing the flower petals
@@ -75,7 +75,8 @@ public class Flower : MonoBehaviour
         float nectarTaken = Mathf.Clamp(amount, 0f, NectarAmount);
 
         // Subtract the nectar
-        NectarAmount -= amount;
+        //NectarAmount -= amount;
+        NectarAmount -= nectarTaken;
 
         if (NectarAmount <= 0)
         {
@@ -87,7 +88,15 @@ public class Flower : MonoBehaviour
             nectarCollider.gameObject.SetActive(false);
 
             // Change the flower color to indicate that it is empty
-            flowerMaterial.SetColor("_BaseColor", emptyFlowerColor);
+            //flowerMaterial.SetColor("_BaseColor", emptyFlowerColor);
+            if (flowerMaterial.HasProperty("_BaseColor"))
+            {
+                flowerMaterial.SetColor("_BaseColor", emptyFlowerColor);
+            }
+            else if (flowerMaterial.HasProperty("_Color"))
+            {
+                flowerMaterial.SetColor("_Color", emptyFlowerColor);
+            }
         }
 
         // Return the amount of nectar that was taken
@@ -107,9 +116,18 @@ public class Flower : MonoBehaviour
         nectarCollider.gameObject.SetActive(true);
 
         // Change the flower color to indicate that it is full
-        flowerMaterial.SetColor("_BaseColor", fullFlowerColor);
+        //flowerMaterial.SetColor("_BaseColor", fullFlowerColor);
+        
+        if (flowerMaterial.HasProperty("_BaseColor"))
+        {
+            flowerMaterial.SetColor("_BaseColor", fullFlowerColor);
+        }
+        else if (flowerMaterial.HasProperty("_Color"))
+        {
+            flowerMaterial.SetColor("_Color", fullFlowerColor);
+        }
     }
-
+    
     /// <summary>
     /// Called when the flower wakes up
     /// </summary>
