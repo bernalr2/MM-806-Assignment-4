@@ -25,6 +25,9 @@ public class UIController : MonoBehaviour
     [Tooltip("The button text")]
     public TextMeshProUGUI buttonText;
 
+    [Tooltip("The button that takes you back to the Main Menu")]
+    public Button mainMenuButton;
+
     /// <summary>
     /// Delegate for a button click
     /// </summary>
@@ -51,6 +54,7 @@ public class UIController : MonoBehaviour
     {
         buttonText.text = text;
         button.gameObject.SetActive(true);
+        mainMenuButton.gameObject.SetActive(true);
     }
 
     /// <summary>
@@ -59,6 +63,7 @@ public class UIController : MonoBehaviour
     public void HideButton()
     {
         button.gameObject.SetActive(false);
+        mainMenuButton.gameObject.SetActive(false);
     }
 
     /// <summary>

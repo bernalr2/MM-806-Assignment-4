@@ -6,8 +6,16 @@ using UnityEngine;
 /// </summary>
 public class GameManager : MonoBehaviour
 {
+    /*
     [Tooltip("Game ends when an agent collects this much nectar")]
     public float maxNectar = 8f;
+    */
+    
+    [Tooltip("Game ends if the player collects this much nectar")]
+    public float playerMaxNectar = 8f;
+
+    [Tooltip("Game ends if the opponent collects this much nectar")]
+    public float opponentMaxNectar = 8f;
 
     [Tooltip("Game ends after this many seconds have elapsed")]
     public float timerAmount = 60f;
@@ -29,7 +37,7 @@ public class GameManager : MonoBehaviour
 
     // When the game timer started
     private float gameTimerStartTime;
-
+    
     /// <summary>
     /// All possible game states
     /// </summary>
@@ -189,17 +197,21 @@ public class GameManager : MonoBehaviour
         opponent.FreezeAgent();
 
         // Update banner text depending on win/lose
-        if (player.NectarObtained >= opponent.NectarObtained )
+        if ((player.NectarObtained / playerMaxNectar) > (opponent.NectarObtained / opponentMaxNectar))
         {
             uiController.ShowBanner("You win!");
         }
-        else
+        else if ((player.NectarObtained / playerMaxNectar) < (opponent.NectarObtained / opponentMaxNectar))
         {
             uiController.ShowBanner("ML-Agent wins!");
         }
+        else if ((player.NectarObtained / playerMaxNectar) == (opponent.NectarObtained / opponentMaxNectar))
+        {
+            uiController.ShowBanner("Tie!");
+        }
 
         // Update button text
-        uiController.ShowButton("Main Menu");
+        uiController.ShowButton("Play Again");
     }
 
     /// <summary>
@@ -211,16 +223,16 @@ public class GameManager : MonoBehaviour
         {
             // Check to see if time has run out or either agent got the max nectar amount
             if (TimeRemaining <= 0f ||
-                player.NectarObtained >= maxNectar ||
-                opponent.NectarObtained >= maxNectar)
+                player.NectarObtained >= playerMaxNectar ||
+                opponent.NectarObtained >= opponentMaxNectar)
             {
                 EndGame();
             }
 
             // Update the timer and nectar progress bars
             uiController.SetTimer(TimeRemaining);
-            uiController.SetPlayerNectar(player.NectarObtained / maxNectar);
-            uiController.SetOpponentNectar(opponent.NectarObtained / maxNectar);
+            uiController.SetPlayerNectar(player.NectarObtained / playerMaxNectar);
+            uiController.SetOpponentNectar(opponent.NectarObtained / opponentMaxNectar);
         }
         else if (State == GameState.Preparing || State == GameState.Gameover)
         {
